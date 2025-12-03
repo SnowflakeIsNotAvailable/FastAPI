@@ -66,3 +66,12 @@ class Database:
             return True
         except Exception:
             return False
+
+# ДОБАВЬТЕ ЭТО - создание подключения к MongoDB
+from motor.motor_asyncio import AsyncIOMotorClient
+
+# Подключение к MongoDB
+client = AsyncIOMotorClient("mongodb://localhost:27017")
+database = client.planner  # название базы данных
+
+print("Database connection initialized")

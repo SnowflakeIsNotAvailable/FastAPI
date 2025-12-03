@@ -1,11 +1,15 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from typing import Optional, List
+from beanie import Document
 from models.events import Event
 
-class User(BaseModel):
+class User(Document):  # Document для Beanie
     email: EmailStr
     password: str
     events: Optional[List[Event]] = None
+    
+    class Settings:
+        name = "users"
     
     class Config:
         schema_extra = {
@@ -20,8 +24,7 @@ class NewUser(User):
     """Модель для регистрации нового пользователя (наследуется от User)"""
     pass
 
-class UserSignIn(BaseModel):
-    """Модель для входа пользователя"""
+class UserSignIn(BaseModel):  # BaseModel для входа
     email: EmailStr
     password: str
     
