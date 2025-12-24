@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - Ресторан</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 32px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .feature-card i {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #ffd700;
+        }
+        
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .api-info {
+            margin-top: 80px;
+            background: rgba(0,0,0,0.2);
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        .api-info h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .api-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .api-link {
+            background: rgba(255,255,255,0.15);
+            padding: 15px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            transition: background 0.3s;
+        }
+        
+        .api-link:hover {
+            background: rgba(255,255,255,0.25);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>Ресторан "Гурман"</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/">Главная</a></li>
+                    <li><a href="/menu">Меню</a></li>
+                    <li><a href="/admin">Админка</a></li>
+                    <li><a href="/docs">API Документация</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main>
+            <section class="hero">
+                <h1>Добро пожаловать в наш ресторан!</h1>
+                <p>Лучшие блюда от шеф-повара с многолетним опытом.<br>Закажите онлайн или посетите нас лично.</p>
+                <a href="/menu" class="cta-button">
+                    <i class="fas fa-book-open"></i> Посмотреть меню
+                </a>
+            </section>
+            
+            <section class="features">
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Быстрая доставка</h3>
+                    <p>Доставка в течение 30 минут или заказ бесплатно</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Высокое качество</h3>
+                    <p>Только свежие ингредиенты от проверенных поставщиков</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Онлайн заказ</h3>
+                    <p>Удобный заказ через наш API и веб-интерфейс</p>
+                </div>
+            </section>
+            
+            <section class="api-info">
+                <h2><i class="fas fa-code"></i> Для разработчиков</h2>
+                <p style="text-align: center; margin-bottom: 20px;">
+                    Наше меню доступно через REST API. Вы можете интегрировать его в свои приложения.
+                </p>
+                <div class="api-links">
+                    <a href="/docs" class="api-link">
+                        <i class="fas fa-book"></i> Swagger документация
+                    </a>
+                    <a href="/redoc" class="api-link">
+                        <i class="fas fa-file-alt"></i> ReDoc документация
+                    </a>
+                    <a href="/api/menu/items/" class="api-link">
+                        <i class="fas fa-list"></i> Список блюд (JSON)
+                    </a>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>© 2024 Ресторан "Гурман". Все права защищены.</p>
+            <p style="margin-top: 10px;">
+                Телефон: +7 (999) 123-45-67 | 
+                Адрес: ул. Ресторанная, д. 1
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
